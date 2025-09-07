@@ -1,0 +1,29 @@
+[workspace]
+channels = ["https://conda.modular.com/max-nightly", "conda-forge"]
+name = "ptk"
+platforms = ["linux-64"]
+version = "0.1.0"
+
+[tasks]
+# Build only the Mojo binary
+build = "mojo build -o build/ptk main.mojo"
+
+# Run the built binary
+run = "./build/ptk"
+
+# Build the GTK helper using system toolchain (Arch): requires gtk3 and pkg-config
+helper = 'bash -lc "mkdir -p build && gcc -shared -fPIC -o build/libptkhelper.so c/ptk_helper.c $(pkg-config --cflags --libs gtk+-3.0)"'
+
+# Build helper and Mojo in one shot (via task dependencies)
+[tasks.build-all]
+depends-on = ["helper", "build"]
+cmd = "bash -lc 'true'"
+
+# Build everything and run the app (via task dependencies)
+[tasks.dev]
+depends-on = ["helper", "build"]
+cmd = "./build/ptk"
+
+[dependencies]
+mojo = ">=25.6.0.dev2025090305,<26"
+gtk3 = "*"

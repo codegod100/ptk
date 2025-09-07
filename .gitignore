@@ -1,0 +1,16 @@
+# Pixi environments and caches
+.pixi/
+!.pixi/config.toml
+
+# Build artifacts
+build/
+
+# Local clones/tools
+_third_party/
+
+# OS/editor noise
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/
